@@ -11,6 +11,7 @@ import authRouter from "./routes/auth.route.js";
 
 
 const app = express();
+app.set("trust proxy", 1);
 
 
 // middlewares

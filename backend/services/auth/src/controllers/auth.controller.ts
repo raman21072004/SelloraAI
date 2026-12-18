@@ -14,6 +14,16 @@ interface LoginRequest {
     token: string;
 }
 
+const isSecureCookie =
+    process.env.COOKIE_SECURE === "true" ||
+    (process.env.COOKIE_SECURE !== "false" && process.env.NODE_ENV === "production");
+
+const baseCookieOptions = {
+    httpOnly: true,
+    secure: isSecureCookie,
+    sameSite: (isSecureCookie ? "none" : "strict") as "none" | "strict",
+};
+
 
 
 export const login = async (
@@ -83,16 +93,9 @@ export const login = async (
             "session",
             sessionId,
             {
-
-                httpOnly: true,
-
-                secure: false,
-
-                sameSite: "strict",
-
+                ...baseCookieOptions,
                 maxAge:
                     1000 * 60 * 60 * 24 * 7,
-
             }
         );
 
@@ -156,15 +159,7 @@ export const logout = async (
 
         res.clearCookie(
             "session",
-            {
-
-                httpOnly: true,
-
-                secure: false,
-
-                sameSite: "strict",
-
-            }
+            baseCookieOptions
         );
 
 
