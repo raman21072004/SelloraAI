@@ -123,14 +123,13 @@ cp backend/services/product/.env.example backend/services/product/.env
 cp frontend/.env.example frontend/.env
 ```
 
-### 4. Start Infrastructure (Redis)
+### 4. Run All Backend Services with Docker Compose (Recommended)
 ```bash
 cd backend
-docker compose up -d
+docker compose up --build -d
 ```
 
-### 5. Install Dependencies & Run Services
-You can run the microservices in parallel in development mode:
+Or start only Redis (`docker compose up -d redis`) and run each service in development mode:
 
 ```bash
 # Gateway
